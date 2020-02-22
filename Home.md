@@ -6,8 +6,8 @@ Welcome to the `utf8cpp` wiki. Please choose your topic from the sidebar on the 
 
 # Table of contents
 
-0. [Home](../Home) **←** _You are here_
-1. [Views](../Views)
+0. [Home](../wiki/Home) **←** _You are here_
+1. [Views](../wiki/Views)
 
 # Getting started
 
