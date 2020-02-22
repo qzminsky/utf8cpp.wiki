@@ -12,7 +12,7 @@ std::cout << Line.chars();
 std::cout << Line.chars(12, 5);
 ```
 
-If we call the `chars(offset, N)` method — i.e., its parameterized version — it's good to know that length of a taking range is defined as `utf::string::npos` by default. This is the special constant with the context-dependent semantics. In this case it defines a range "to the end of the string":
+If we call the `chars(offset, N)` method — i.e., its parameterized version — it's good to know that length of a taking range is defined as `utf::string::npos` by default. This is the special constant with the context-dependent semantics. In this case it defines a range _"to the end of the string"_:
 
 ```C++
 utf::string Line{ "The more we know — the more we forget" };
@@ -31,7 +31,8 @@ We can change the direction for many operations on an object using the method `r
 utf::string Palin{ "Madam, I'm Adam" };
 Palin.remove(isspace).remove(ispunct).to_lower_ascii();
 
-assert(Palin == Palin.chars().reverse());    // strings and views are comparable between each other
+// strings and views are comparable between each other
+assert(Palin == Palin.chars().reverse());
 ```
 
 ## ...as result
