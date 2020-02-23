@@ -23,7 +23,7 @@ std::cout << Line.chars(28);
 
 Views are used in the most unexpected places inside the entire library. For example, when erasing or inserting.
 
-The reason is **iterators**. We will speak about them later, in the corresponding chapter; now it’s worth mentioning only that iterators are a special class of "pointers". They are a bit unusual than classic STL's iterators, 'cause every iterator must know its "parent" `view` object. The reason is the *customizable direction* of the `view`s.
+The reason is **iterators**. We will speak about them later, in the [corresponding chapter](../wiki/Iterators); now it’s worth mentioning only that iterators are a special class of "pointers". They are a bit unusual than classic STL's iterators, 'cause every iterator must know its "parent" `view` object. The reason is the *customizable direction* of the `view`s.
 
 We can change the direction for many operations on an object using the method `reverse()`:
 
