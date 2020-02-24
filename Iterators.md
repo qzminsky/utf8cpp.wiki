@@ -8,7 +8,7 @@
 Relation between iterators and views leads to make possible the range control regarding iterators — and switching the iteration direction as well. So, when the `view` is `reverse()`-ed, all of its iterators will consider it.
 
 Since iterators are attached to their views, they cannot be returned directly from `string`'s methods — 
-an iterator cannot exist without its own view! So why searching methods (see `find(...)`) returns _views_, not _iterators_. In turn, search in application to the views has no such restrictions:
+an iterator cannot exist without its own view! So why searching methods (see `string::find(...)`) returns _views_, not _iterators_. In turn, search in application to the views has no such restrictions:
 
 ```C++
 utf::string Line{ "Котлетка с пюрешкой" };
@@ -20,7 +20,7 @@ std::cout << Line.chars().find("пюрешкой") - Line.chars().begin();
 
 ...And also, that's why we can search for individual characters in the views only 😃 
 
-The `view` class has two methods pointing to the ends of the spesific range: `begin()` and `end()`. The `end()` iterator is always pointing to the next-to-last character of the view.
+The `view` class has two methods pointing to the ends of the specific range: `begin()` and `end()`. The `end()` iterator is always pointing to the next-to-last character of the view.
 
 ![pic](https://user-images.githubusercontent.com/54913619/75145529-29280700-570a-11ea-86dd-875eb1751b52.png)
 
