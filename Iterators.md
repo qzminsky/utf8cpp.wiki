@@ -22,7 +22,7 @@ std::cout << Line.chars().find("пюрешкой") - Line.chars().begin();
 
 The `view` class has two methods pointing to the ends of the spesific range: `begin()` and `end()`. The `end()` iterator is always pointing to the next-to-last character of the view.
 
-![pic](https://user-images.githubusercontent.com/54913619/75122045-f00c7a00-56aa-11ea-9e7f-1afc0d3bc115.png)
+![pic](https://user-images.githubusercontent.com/54913619/75145529-29280700-570a-11ea-86dd-875eb1751b52.png)
 
 ## Movement
 
@@ -60,17 +60,17 @@ Next important comparison operation is the predicate "less". By design, the iter
 
 Other comparison operators are defined via combination of less and equality with inversion:
 
-```C++
-(it_1 != it_2) ⇔ !(it_1 == it_2)
-(it_1 <= it_2) ⇔  (it_1 == it_2) || (it_1 < it_2)
-(it_1 >  it_2) ⇔ !(it_1 <= it_2)
-(it_1 >= it_2) ⇔ !(it_1 <  it_2)
-```
+| Operation      | Defined as                        |
+| -------------- | --------------------------------- |
+| `it_1 != it_2` | `!(it_1 == it_2)`                 |
+| `it_1 <= it_2` | `(it_1 == it_2) ¦¦ (it_1 < it_2)` |
+| `it_1 > it_2`  | `!(it_1 <= it_2)`                 |
+| `it_1 >= it_2` | `!(it_1 <  it_2)`                 |
 
 ## Dereferencing
 
 Dereferencing operation is different from STL iterators'. Because the structure of the `string`'s buffer is irregular, returning of the reference to the character is pointless. So, `operator *` and `operator []` returns code points instead.
 
-These two writings are equal: `Line.chars().begin() + 5` and `Line.chars()[5]`.
+These two writings are equal: `*(Line.chars().begin() + 5)` and `Line.chars().begin()[5]`.
 
 Note that dereferencing of the `end()` iterator throws an `out_of_range` exception.
