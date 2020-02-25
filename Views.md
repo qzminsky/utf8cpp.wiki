@@ -61,7 +61,7 @@ auto foo() -> void
 
 * View over the substring — `chars(offset, N)`, `right(N)`, `left(N)`, `truncate(offset, N)`
 
-If we want to restrict view's range to the specified limit, the library provides us several ways to do this. First, there is the parameterized version of the `chars()` method (see above). Second, to work with the view representing left or right side of the string, we can respectively use the special functions: `left(N)` and `right(N)`, where `N` is a count of UTF-8 characters from specified side.
+If we want to restrict view's range to the specified limit, the library provides us several ways to do this. First, there is the parameterized version of the `chars()` method (see above). Second, to work with the view representing several first or last characters of the string, we can respectively use the special functions: `first(N)` and `last(N)`, where `N` is a count of UTF-8 characters from specified side.
 
 Parameterized `chars(offset, N)` — this is just a wrapper over the construction `chars().truncate(offset, N)`. The method `truncate()` applies to the view and does all the work in reality.
 
