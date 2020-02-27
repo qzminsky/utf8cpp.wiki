@@ -56,7 +56,7 @@ utf::string Line{ "La tour Eiffel" };
 assert(Line.chars().begin() + 5 == Line.chars().end() - 9);  // ok, it's 'u'
 ```
 
-Next important comparison operation is the predicate "less". By design, the iterator `x` is less than `y`, if it is possible to make them equal each other by increasing `x` sequentally. Note that the iterator `begin()` must be always less than `end()`, so, `view`'s direction is also taken into account in this case.
+Next important comparison operation is the predicate "less". By design, the iterator `x` is less than `y`, if it is possible to make them equal each other by increasing `x` sequentally _(hypothetically)_. Note that the iterator `begin()` must be always less than `end()`, so, `view`'s direction is also taken into account in this case.
 
 Other comparison operators are defined via combination of less and equality with inversion:
 
