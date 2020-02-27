@@ -4,7 +4,7 @@
 
 Welcome to the `utf8cpp` wiki. Please choose your topic from the sidebar on the right or using the table of contents.
 
-## Table of contents
+## Contents
 
 0. [Home](../wiki/Home) **←** _You are here_
 1. [Views](../wiki/Views)
