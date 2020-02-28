@@ -31,7 +31,7 @@ An iterator can be moved in two directions: forward and backward consider its pa
 ```C++
 utf::string Line{ "I am Groot" };
 
-auto view = Line.chars().reverse();
+auto view = Line.chars().backward();
 // Now, begin() is pointing to the last character of Line
 
 for (auto it = view.begin(); it != view.end(); ++it)
@@ -64,8 +64,8 @@ Other comparison operators are defined via combination of less and equality with
 | -------------- | --------------------------------- |
 | `it_1 != it_2` | `!(it_1 == it_2)`                 |
 | `it_1 <= it_2` | `(it_1 == it_2) ¦¦ (it_1 < it_2)` |
-| `it_1 > it_2`  | `!(it_1 <= it_2)`                 |
-| `it_1 >= it_2` | `!(it_1 <  it_2)`                 |
+| `it_1 > it_2`  | `it_2 < it_1`                     |
+| `it_1 >= it_2` | `(it_1 == it_2) ¦¦ (it_2 < it_1)` |
 
 ## Dereferencing
 
@@ -73,4 +73,7 @@ Dereferencing operation is different from STL iterators'. Because the structure 
 
 These two writings are equal: `*(Line.chars().begin() + 5)` and `Line.chars().begin()[5]`.
 
-Note that dereferencing of the `end()` iterator throws an `out_of_range` exception.
+Note that dereferencing of the `end()` iterator throws an `out_of_range` exception. So, you must check the iterator before; there are two ways to do this:
+
+1. Using comparison directly: `it == view.end()`;
+2. Implicit comparison with type-casting to `bool`: `(bool)it` (it's a pun, but conversion itself must be _explicit_).
