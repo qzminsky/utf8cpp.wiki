@@ -76,4 +76,15 @@ These two writings are equal: `*(Line.chars().begin() + 5)` and `Line.chars().be
 Note that dereferencing of the `end()` iterator throws an `out_of_range` exception. So, you must check the iterator before; there are two ways to do this:
 
 1. Using comparison directly: `it == view.end()`;
-2. Implicit comparison with type-casting to `bool`: `(bool)it` (it's a pun, but conversion itself must be _explicit_).
+2. Implicit comparison using logical inversion: `!!it` (a.k.a _double bang trick_ — `operator !` checks if the iterator points to the end of its parent `view`, after which the result is inverted). For example:
+
+```C++
+utf::string Line{ "I am Groot" };
+
+auto view = Line.chars().backward();
+
+for (auto it = view.begin(); !!it;)  // ⇐ "!!it" is equal to "it != view.end()"
+{
+    std::cout << char(*it++);
+}
+```
