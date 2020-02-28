@@ -25,15 +25,17 @@ Views are used in the most unexpected places inside the entire library. For exam
 
 The reason is **iterators**. We will speak about them later, in the [corresponding chapter](../wiki/Iterators); now it’s worth mentioning only that iterators are a special class of "pointers". They are a bit unusual than classic STL's iterators, 'cause every iterator must know its "parent" `view` object. The reason is the *customizable direction* of the `view`s.
 
-We can change the direction for many operations on an object using the method `reverse()`:
+We can change the direction for many operations on an object using the `reverse()` method:
 
 ```C++
 utf::string Palin{ "Madam, I'm Adam" };
-Palin.remove(isspace).remove(ispunct).to_lower_ascii();
+Palin.remove_if(isspace).remove_if(ispunct).to_lower_ascii();
 
 // strings and views are comparable between each other
 assert(Palin == Palin.chars().reverse());
 ```
+
+Note that `reverse()` just flips the direction relative to current. If you want to specify this, use the `forward()` and `backward()` methods instead.
 
 ## ...as result
 
@@ -87,7 +89,7 @@ Besides the search, `view`s may be the input parameters for other string methods
 
 * Delete characters in the specified range — `erase(view)`
 
-Note that difference between these methods is their operating principles. The method `remove()` searches for the given sample (which could be the string, the Unicode character or its predicate as well) and deletes every occurence. The method `erase()` performs a single deletion of characters in range.
+Note that difference between these methods is their operating principles. The `remove()` method searches for the given sample (which could be the string or the Unicode character) and deletes every occurence. The method `erase()` performs a single deletion of characters in range.
 
 * Checking an occurence of the substring — `contains(view)`
 
