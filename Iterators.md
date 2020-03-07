@@ -60,12 +60,12 @@ Next important comparison operation is the predicate "less". By design, the iter
 
 Other comparison operators are defined via combination of less and equality with inversion:
 
-| Operation      | Defined as                        |
-| -------------- | --------------------------------- |
-| `it_1 != it_2` | `!(it_1 == it_2)`                 |
-| `it_1 <= it_2` | `(it_1 == it_2) ¦¦ (it_1 < it_2)` |
-| `it_1 > it_2`  | `it_2 < it_1`                     |
-| `it_1 >= it_2` | `(it_1 == it_2) ¦¦ (it_2 < it_1)` |
+| Operation      | Defined as        |
+| -------------- | ----------------- |
+| `it_1 != it_2` | `!(it_1 == it_2)` |
+| `it_1 <= it_2` | `!(it_1 > it_2)`  |
+| `it_1 > it_2`  | `it_2 < it_1`     |
+| `it_1 >= it_2` | `!(it_1 < it_2)`  |
 
 ## Dereferencing
 
