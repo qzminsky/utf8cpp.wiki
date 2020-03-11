@@ -35,7 +35,7 @@ Palin.remove_if(isspace).remove_if(ispunct).to_lower_ascii();
 assert(Palin == Palin.chars().reverse());
 ```
 
-Note that `reverse()` just flips the direction relative to current. If you want to specify this, use the `forward()` and `backward()` methods instead.
+Note that `reverse()` just flips the direction relative to current. If you want to specify it, use the `forward()` and `backward()` methods instead.
 
 ## ...as result
 
