@@ -36,7 +36,7 @@ auto view = Line.chars().backward();
 
 for (auto it = view.begin(); it != view.end(); ++it)
 {
-    std::cout << *it;
+    std::cout << char(*it);    // prints "toorG ma I"
 }
 ```
 
