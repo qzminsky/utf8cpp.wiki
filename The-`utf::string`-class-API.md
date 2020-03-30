@@ -73,3 +73,49 @@ Removes `N` characters starting from the given index `pos`.
   * `utf::length_error` if `N` is negative
 
 **Returns** `*this`.
+***
+#### ¶ `string::erase (string_view const& vi) -> string&`
+Removes all characters in the given range.
+
+⚠ **Throws** `utf::out_of_range` if `vi` ⊄ `*this`
+
+**Returns** `*this`.
+***
+#### ¶ `string::erase (string_view::iterator const& iter) -> string&`
+Removes one character by an iterator `iter`.
+
+⚠ **Throws** `utf::out_of_range` if `iter` ∉ `*this`
+
+**Returns** `*this`.
+***
+#### ¶ `string::insert (string::size_type pos, string::char_type ucode) -> string&`
+Inserts a character `ucode` into the string before the `pos`-th.
+
+⚠ **Throws:**
+  * `utf::invalid_argument` if `pos` is negative
+  * `utf::unicode_error` in case of `ucode`s invalid codepoint
+
+**Returns** `*this`.
+***
+#### ¶ `string::insert (string::size_type pos, string_view const&) -> string&`
+Inserts a substring into the string before the `pos`-th.
+
+⚠ **Throws** `utf::invalid_argument` if `pos` is negative
+
+**Returns** `*this`.
+***
+#### ¶ `string::insert (string_view::iterator const& iter, string::char_type ucode) -> string&`
+Inserts a character `ucode` into the string before the character pointing by `iter`.
+
+⚠ **Throws:**
+  * `utf::out_of_range` if `iter` ∉ `*this`
+  * `utf::unicode_error` in case of `ucode`s invalid codepoint
+
+**Returns** `*this`.
+***
+#### ¶ `string::insert (string_view::iterator const& iter, string_view const&) -> string&`
+Inserts a substring into the string before the character pointing by `iter`.
+
+⚠ **Throws** `utf::out_of_range` if `iter` ∉ `*this`
+
+**Returns** `*this`.
