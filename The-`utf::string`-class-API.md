@@ -1,3 +1,18 @@
+# Contents
+1. [Member types](../wiki/The-%60utf::string%60-class-API#member-types)
+2. [Public member functions](../wiki/The-%60utf::string%60-class-API#public-member-functions)
+   1. [Constructors](../wiki/The-%60utf::string%60-class-API#constructors)
+      * [`string::string ()`](../wiki/The-%60utf::string%60-class-API#-stringstring-)
+      * [`string::string (string const&)`](../wiki/The-%60utf::string%60-class-API#-stringstring-string-const)
+      * [`string::string (string&&)`](../wiki/The-%60utf::string%60-class-API#-stringstring-string)
+      * [`string::string (const char*)`](../wiki/The-%60utf::string%60-class-API#-stringstring-const-char)
+      * [`string::string (view const&)`](../wiki/The-%60utf::string%60-class-API#-stringstring-view-const)
+      * [`string::string (string::char_type Ch, string::size_type N)`](../wiki/The-%60utf::string%60-class-API#-stringstring-stringchar_type-ch-stringsize_type-n)
+      * [`string::from_bytes (std::vector<uint8_t> const&) -> string`](../wiki/The-%60utf::string%60-class-API#-stringfrom_bytes-stdvectoruint8_t-const---string-)
+      * [`string::from_unicode (std::initializer_list<string::char_type>) -> string`](../wiki/The-%60utf::string%60-class-API#-stringfrom_unicode-stdinitializer_liststringchar_type---string-)
+      * [`string::from_std_string (std::string const&) -> string`](../wiki/The-%60utf::string%60-class-API#-stringfrom_std_string-stdstring-const---string-)
+   2. Destructor
+
 # Member types
 
 # Public member functions
