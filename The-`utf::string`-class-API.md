@@ -27,6 +27,12 @@
       * [`insert (string_view::iterator const&, string::char_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringinsert-string_viewiterator-const-iter-stringchar_type-ucode---string)
       * [`insert (string_view::iterator const&, string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringinsert-string_viewiterator-const-iter-string_view-const---string)
       * [`pop () -> string::char_type`](../wiki/The-%60utf::string%60-class-API#-stringpop----stringchar_type)
+      * [`push (string::char_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringpush-stringchar_type-ucode---string)
+      * [`push (string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringpush-string_view-const---string)
+      * [`remove_if (Functor&&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringremove_if-functor---string--)
+      * [`remove (string::char_type, Char...) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringremove-stringchar_type-char---string-)
+      * [`remove (string_view const&, View const&...) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringremove-string_view-const-view-const---string--)
+      * [`replace_all_if (Functor&&, string::char_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace_all_if-functor-stringchar_type-ucode---string-)
 
 # Member types
 
