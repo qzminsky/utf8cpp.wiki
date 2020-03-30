@@ -62,7 +62,7 @@ Completely clears the string by deallocating its owned memory.
 ##### ¶ `string::clone () -> string` ![const](https://img.shields.io/badge/const-red)
 Returns the copy of the original string. Useful for chaining, e.g.,
 ```C++
-StayOriginal.clone().insert(5, "substring");
+auto ModifiedCopy = StayOriginal.clone().insert(5, "substring");
 ```
 ***
 ##### ¶ `string::erase (string::size_type pos, string::size_type N = 1) -> string&`
@@ -119,3 +119,8 @@ Inserts a substring into the string before the character pointing by `iter`.
 ⚠ **Throws** `utf::out_of_range` if `iter` ∉ `*this`
 
 **Returns** `*this`.
+***
+##### ¶ `string::pop () -> string::char_type`
+Removes the last character from the string and returns its codepoint.
+
+⚠ **Throws** `utf::underflow_error` if `*this` was empty before modifying
