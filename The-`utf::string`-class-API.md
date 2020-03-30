@@ -7,11 +7,26 @@
       * [`string::string (string&&)`](../wiki/The-%60utf::string%60-class-API#-stringstring-string)
       * [`string::string (const char*)`](../wiki/The-%60utf::string%60-class-API#-stringstring-const-char)
       * [`string::string (view const&)`](../wiki/The-%60utf::string%60-class-API#-stringstring-view-const)
-      * [`string::string (string::char_type Ch, string::size_type N)`](../wiki/The-%60utf::string%60-class-API#-stringstring-stringchar_type-ch-stringsize_type-n)
+      * [`string::string (string::char_type, string::size_type)`](../wiki/The-%60utf::string%60-class-API#-stringstring-stringchar_type-ch-stringsize_type-n)
       * [`string::from_bytes (std::vector<uint8_t> const&) -> string`](../wiki/The-%60utf::string%60-class-API#-stringfrom_bytes-stdvectoruint8_t-const---string-)
       * [`string::from_unicode (std::initializer_list<string::char_type>) -> string`](../wiki/The-%60utf::string%60-class-API#-stringfrom_unicode-stdinitializer_liststringchar_type---string-)
       * [`string::from_std_string (std::string const&) -> string`](../wiki/The-%60utf::string%60-class-API#-stringfrom_std_string-stdstring-const---string-)
-   2. Destructor
+   2. [Destructor](../wiki/The-%60utf::string%60-class-API#destructor)
+      * [`string::~string ()`](../wiki/The-%60utf::string%60-class-API#-stringstring--1)
+   3. [Convertors](../wiki/The-%60utf::string%60-class-API#convertors)
+      * [`string::as_bytes () -> std::vector<uint8_t>`](../wiki/The-%60utf::string%60-class-API#-stringas_bytes----stdvectoruint8_t-)
+      * [`string::as_unicode () -> std::vector<string::char_type>`](../wiki/The-%60utf::string%60-class-API#-stringas_unicode----stdvectorstringchar_type-)
+   4. [Transforming algorithms](../wiki/The-%60utf::string%60-class-API#transforming-algorithms)
+      * [`string::clear () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringclear----string)
+      * [`string::clone () -> string`](../wiki/The-%60utf::string%60-class-API#-stringclone----string-)
+      * [`string::erase (string::size_type, string::size_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringerase-stringsize_type-pos-stringsize_type-n--1---string)
+      * [`string::erase (string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringerase-string_view-const-vi---string)
+      * [`string::erase (string_view::iterator const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringerase-string_viewiterator-const-iter---string)
+      * [`string::insert (string::size_type, string::char_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringinsert-stringsize_type-pos-stringchar_type-ucode---string)
+      * [`string::insert (string::size_type, string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringinsert-stringsize_type-pos-string_view-const---string)
+      * [`string::insert (string_view::iterator const&, string::char_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringinsert-string_viewiterator-const-iter-stringchar_type-ucode---string)
+      * [`string::insert (string_view::iterator const&, string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringinsert-string_viewiterator-const-iter-string_view-const---string)
+      * [`string::pop () -> string::char_type`](../wiki/The-%60utf::string%60-class-API#-stringpop----stringchar_type)
 
 # Member types
 
