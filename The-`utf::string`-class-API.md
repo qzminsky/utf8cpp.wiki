@@ -99,22 +99,22 @@ auto ModifiedCopy = StayOriginal.clone().insert(5, "substring");
 Removes `N` characters starting from the given index `pos`.
 
 ⚠ **Throws:**
-  * `utf::invalid_argument` if `pos` is negative
-  * `utf::length_error` if `N` is negative
+  * `utf::invalid_argument` if `pos` is negative;
+  * `utf::length_error` if `N` is negative.
 
 **Returns** `*this`.
 ***
 ##### ¶ `string::erase (string_view const& vi) -> string&`
 Removes all characters in the given range.
 
-⚠ **Throws** `utf::out_of_range` if `vi` ⊄ `*this`
+⚠ **Throws** `utf::out_of_range` if `vi` ⊄ `*this`.
 
 **Returns** `*this`.
 ***
 ##### ¶ `string::erase (string_view::iterator const& iter) -> string&`
 Removes one character by an iterator `iter`.
 
-⚠ **Throws** `utf::out_of_range` if `iter` ∉ `*this`
+⚠ **Throws** `utf::out_of_range` if `iter` ∉ `*this`.
 
 **Returns** `*this`.
 ***
@@ -122,15 +122,15 @@ Removes one character by an iterator `iter`.
 Inserts a character `ucode` into the string before the `pos`-th.
 
 ⚠ **Throws:**
-  * `utf::invalid_argument` if `pos` is negative
-  * `utf::unicode_error` in case of `ucode`s invalid codepoint
+  * `utf::invalid_argument` if `pos` is negative;
+  * `utf::unicode_error` in case of `ucode`s invalid codepoint.
 
 **Returns** `*this`.
 ***
 ##### ¶ `string::insert (string::size_type pos, string_view const&) -> string&`
 Inserts a substring into the string before the `pos`-th.
 
-⚠ **Throws** `utf::invalid_argument` if `pos` is negative
+⚠ **Throws** `utf::invalid_argument` if `pos` is negative.
 
 **Returns** `*this`.
 ***
@@ -138,19 +138,71 @@ Inserts a substring into the string before the `pos`-th.
 Inserts a character `ucode` into the string before the character pointing by `iter`.
 
 ⚠ **Throws:**
-  * `utf::out_of_range` if `iter` ∉ `*this`
-  * `utf::unicode_error` in case of `ucode`s invalid codepoint
+  * `utf::out_of_range` if `iter` ∉ `*this`;
+  * `utf::unicode_error` in case of `ucode`s invalid codepoint.
 
 **Returns** `*this`.
 ***
 ##### ¶ `string::insert (string_view::iterator const& iter, string_view const&) -> string&`
 Inserts a substring into the string before the character pointing by `iter`.
 
-⚠ **Throws** `utf::out_of_range` if `iter` ∉ `*this`
+⚠ **Throws** `utf::out_of_range` if `iter` ∉ `*this`.
 
 **Returns** `*this`.
 ***
 ##### ¶ `string::pop () -> string::char_type`
 Removes the last character from the string and returns its codepoint.
 
-⚠ **Throws** `utf::underflow_error` if `*this` was empty before modifying
+⚠ **Throws** `utf::underflow_error` if `*this` was empty before modifying.
+***
+##### ¶ `string::push (string::char_type ucode) -> string&`
+Appends a given Unicode character to the end of the string.
+
+⚠ **Throws** `utf::unicode_error` in case of `ucode`s invalid codepoint.
+
+**Returns** `*this`.
+***
+##### ¶ `string::push (string_view const&) -> string&`
+Appends a given substring to the end of current string.
+
+**Returns** `*this`.
+***
+##### ¶ `string::remove_if (Functor&&) -> string&` ![template](https://img.shields.io/badge/template-Functor-lightgrey) ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
+Removes all characters satisfying specified criteria from the string.
+
+**Template constraints:**
+  * ![cpp17](https://img.shields.io/badge/c++-17-blue?style=social) `std::is_invocable<Functor, string::char_type>`;
+  * ![cpp20](https://img.shields.io/badge/c++-20-blue?style=social) `std::predicate<Functor, string::char_type>`.
+
+**Returns** `*this`.
+***
+##### ¶ `string::remove (string::char_type, Char...) -> string&` ![template](https://img.shields.io/badge/template-Char-lightgrey)
+Removes all occurrences of the every character in the string.
+
+**Template constraints:**
+  * ![cpp17](https://img.shields.io/badge/c++-17-blue?style=social) `std::is_convertible<Char, string::char_type>...`;
+  * ![cpp20](https://img.shields.io/badge/c++-20-blue?style=social) `std::convertible_to<Char, string::char_type>...`.
+
+⚠ **Throws** `utf::unicode_error` in case of any character's invalid codepoint.
+
+**Returns** `*this`.
+***
+##### ¶ `string::remove (string_view const&, View const&...) -> string&` ![template](https://img.shields.io/badge/template-View-lightgrey) ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
+Removes all occurences of the every substring in the string.
+
+**Template constraints:**
+  * ![cpp17](https://img.shields.io/badge/c++-17-blue?style=social) `std::is_convertible<View, string_view>...`;
+  * ![cpp20](https://img.shields.io/badge/c++-20-blue?style=social) `std::convertible_to<View, string_view>...`.
+
+**Returns** `*this`.
+***
+##### ¶ `string::replace_all_if (Functor&&, string::char_type ucode) -> string&` ![template](https://img.shields.io/badge/template-Functor-lightgrey)
+Replaces all characters satisfying specified criteria by another one.
+
+**Template constraints:**
+  * ![cpp17](https://img.shields.io/badge/c++-17-blue?style=social) `std::is_invocable<Functor, string::char_type>`;
+  * ![cpp20](https://img.shields.io/badge/c++-20-blue?style=social) `std::predicate<Functor, string::char_type>`.
+
+⚠ **Throws** `utf::unicode_error` in case of `ucode`s invalid codepoint.
+
+**Returns** `*this`.
