@@ -129,7 +129,7 @@ Inserts a character `ucode` into the string before the `pos`-th.
 
 ⚠ **Throws:**
   * `utf::invalid_argument` if `pos` is negative;
-  * `utf::unicode_error` in case of `ucode`s invalid codepoint.
+  * `utf::unicode_error` in case of `ucode`'s invalid codepoint.
 
 **Returns** `*this`.
 ***
@@ -145,7 +145,7 @@ Inserts a character `ucode` into the string before the character pointing by `it
 
 ⚠ **Throws:**
   * `utf::out_of_range` if `iter` ∉ `*this`;
-  * `utf::unicode_error` in case of `ucode`s invalid codepoint.
+  * `utf::unicode_error` in case of `ucode`'s invalid codepoint.
 
 **Returns** `*this`.
 ***
@@ -164,7 +164,7 @@ Removes the last character from the string and returns its codepoint.
 ##### ¶ `string::push (string::char_type ucode) -> string&`
 Appends a given Unicode character to the end of the string.
 
-⚠ **Throws** `utf::unicode_error` in case of `ucode`s invalid codepoint.
+⚠ **Throws** `utf::unicode_error` in case of `ucode`'s invalid codepoint.
 
 **Returns** `*this`.
 ***
@@ -209,6 +209,123 @@ Replaces all characters satisfying specified criteria by another one.
   * ![cpp17](https://img.shields.io/badge/c++-17-blue?style=social) `std::is_invocable<Functor, string::char_type>`;
   * ![cpp20](https://img.shields.io/badge/c++-20-blue?style=social) `std::predicate<Functor, string::char_type>`.
 
-⚠ **Throws** `utf::unicode_error` in case of `ucode`s invalid codepoint.
+⚠ **Throws** `utf::unicode_error` in case of `ucode`'s invalid codepoint.
+
+**Returns** `*this`.
+***
+##### ¶ `string::replace_all (string::char_type what, string::char_type ucode) -> string&`
+Replaces all occurences of the character `what` by `ucode`.
+
+⚠ **Throws** `utf::unicode_error` in case of `ucode`'s/`what`'s invalid codepoint.
+
+**Returns** `*this`.
+***
+##### ¶ `string::replace_all (string_view const& vi, string_view const& other) -> string&`
+Replaces all occurences of the substring `vi` by `other`.
+
+**Returns** `*this`.
+***
+##### ¶ `string::replace (string::size_type pos, string::size_type N, string_view const&) -> string&`
+Replaces `N` characters starting from the given index `pos` by other substring.
+
+⚠ **Throws:**
+  * `utf::invalid_argument` if `pos` is negative;
+  * `utf::length_error` if `N` is negative.
+
+**Returns** `*this`.
+***
+##### ¶ `string::replace (string::size_type pos, string_view const&) -> string&`
+Replaces all characters starting from the given index `pos` by other substring.
+
+>❗ Note that the behavior of this function may change in the future.
+
+⚠ **Throws** `utf::invalid_argument` if `pos` is negative.
+
+**Returns** `*this`.
+***
+##### ¶ `string::replace (string_view const& vi, string_view const&) -> string&`
+Replaces the characters in the given range by other substring.
+
+⚠ **Throws** `utf::out_of_range` if `vi` ⊄ `*this`.
+
+**Returns** `*this`.
+***
+##### ¶ `string::replace (string_view::iterator const& iter, string_view const&) -> string&`
+Replaces a character (by its iterator) by a new substring.
+
+>❗ Note that the behavior of this function may change in the future.
+
+⚠ **Throws** `utf::out_of_range` if `iter` ∉ `*this`.
+
+**Returns** `*this`.
+***
+##### ¶ `string::reserve (string::size_type) -> string&` ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
+Checks the current capacity of the string and reallocates if it's less than ordered. For example:
+
+```C++
+utf::string Str { "Errare humanum est" };
+
+assert(Str.capacity() == 18);
+assert(Str.reserve(50).capacity() == 50);    // Good
+//assert(Str.reserve(30).capacity() == 30);  // No way!
+assert(Str.reserve(30).capacity() == 50);    // Same as before
+```
+
+**Returns** `*this`.
+***
+##### ¶ `string::shrink_to_fit () -> string&`
+Reallocates the memory buffer to make `capacity() == size()`. For example:
+
+```C++
+utf::string Str { "Errare humanum est" };
+
+Str.reserve(50);    // Now, the capacity is 50
+assert(Str.shrink_to_fit().capacity() == 18);   // Same as before
+```
+
+**Returns** `*this`.
+***
+##### ¶ `string::simplify () -> string&`
+Removes the whitespaces from the start and the end and replaces all sequences of internal whitespace with a single space.
+
+**Returns** `*this`.
+***
+##### ¶ `string::split_off (string::size_type pos) -> string`
+Splits the string into 2 strings at specified position `pos`.
+
+⚠ **Throws** `utf::invalid_argument` if `pos` is negative.
+
+**Returns** right side-copy of original string, length `length() - pos`. If `pos >= length()`, returns an empty string.
+***
+##### ¶ `string::to_lower_ascii () -> string&` ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
+Converts all ASCII characters in the string into its lowercase.
+
+**Returns** `*this`.
+***
+##### ¶ `string::to_upper_ascii () -> string&` ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
+Converts all ASCII characters in the string into its uppercase.
+
+**Returns** `*this`.
+***
+##### ¶ `string::trim_if (Functor&&) -> string&` ![template](https://img.shields.io/badge/template-Functor-lightgrey)
+Removes all characters satisfying specified criteria from both sides of the string.
+
+**Template constraints:**
+  * ![cpp17](https://img.shields.io/badge/c++-17-blue?style=social) `std::is_invocable<Functor, string::char_type>`;
+  * ![cpp20](https://img.shields.io/badge/c++-20-blue?style=social) `std::predicate<Functor, string::char_type>`.
+
+**Returns** `*this`.
+***
+##### ¶ `string::trim () -> string&`
+Removes all whitespace-like characters from both sides of the string.
+
+The effect is equivalent to `trim(utf::is_space)`.
+
+**Returns** `*this`.
+***
+##### ¶ `string::trim (string::char_type ucode) -> string&`
+Removes all occurrences of the given character from both sides of the string.
+
+⚠ **Throws** `utf::unicode_error` in case of `ucode`'s invalid codepoint.
 
 **Returns** `*this`.
