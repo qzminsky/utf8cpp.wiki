@@ -33,6 +33,21 @@
       * [`remove (string::char_type, Char...) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringremove-stringchar_type-char---string-)
       * [`remove (string_view const&, View const&...) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringremove-string_view-const-view-const---string--)
       * [`replace_all_if (Functor&&, string::char_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace_all_if-functor-stringchar_type-ucode---string-)
+      * [`replace_all (string::char_type, string::char_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace_all-stringchar_type-what-stringchar_type-ucode---string)
+      * [`replace_all (string_view const&, string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace_all-string_view-const-vi-string_view-const-other---string)
+      * [`replace (string::size_type, string::size_type, string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace-stringsize_type-pos-stringsize_type-n-string_view-const---string)
+      * [`replace (string::size_type, string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace-stringsize_type-pos-string_view-const---string)
+      * [`replace (string_view const&, string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace-string_view-const-vi-string_view-const---string)
+      * [`replace (string_view::iterator const&, string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace-string_viewiterator-const-iter-string_view-const---string)
+      * [`reserve (string::size_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreserve-stringsize_type---string-)
+      * [`shrink_to_fit () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringshrink_to_fit----string)
+      * [`simplify () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringsimplify----string)
+      * [`split_off (string::size_type) -> string`](../wiki/The-%60utf::string%60-class-API#-stringsplit_off-stringsize_type-pos---string)
+      * [`to_lower_ascii () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringto_lower_ascii----string-)
+      * [`to_upper_ascii () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringto_upper_ascii----string-)
+      * [`trim_if (Functor&&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringtrim_if-functor---string-)
+      * [`trim () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringtrim----string)
+      * [`trim (string::char_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringtrim-stringchar_type-ucode---string)
 
 # Member types
 
