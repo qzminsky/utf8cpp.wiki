@@ -52,6 +52,13 @@
       * [`trim_if (Functor&&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringtrim_if-functor---string-)
       * [`trim () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringtrim----string)
       * [`trim (string::char_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringtrim-stringchar_type-ucode---string)
+   5. [Properties](../wiki/The-%60utf::string%60-class-API#properties)
+      * [`bytes () -> pointer`](../wiki/The-%60utf::string%60-class-API#-stringbytes----stringpointer--)
+      * [`bytes_end () -> pointer`](../wiki/The-%60utf::string%60-class-API#-stringbytes_end----stringpointer--)
+      * [`capacity () -> size_type`](../wiki/The-%60utf::string%60-class-API#-stringcapacity----stringsize_type--)
+      * [`is_empty () -> bool`](../wiki/The-%60utf::string%60-class-API#-stringis_empty----bool--)
+      * [`length () -> size_type`](../wiki/The-%60utf::string%60-class-API#-stringlength----stringsize_type--)
+      * [`size () -> size_type`](../wiki/The-%60utf::string%60-class-API#-stringsize----stringsize_type--)
 
 # Member types
 
@@ -377,7 +384,7 @@ Removes all occurrences of the given character from both sides of the string.
 Returns a pointer to the beginning of the string's data.
 ***
 ##### ¶ `string::bytes_end () -> string::pointer` ![const](https://img.shields.io/badge/const-red) ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
-Returns a pointer to the ending of the string's data.
+Returns a pointer to the ending of the string's data. I.e., `bytes() + size() == bytes_end()`.
 ***
 ##### ¶ `string::capacity () -> string::size_type` ![const](https://img.shields.io/badge/const-red) ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
 Returns the full size of the allocated buffer's memory.
