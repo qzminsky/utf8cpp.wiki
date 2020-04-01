@@ -17,6 +17,10 @@
       * [`as_bytes () -> std::vector<uint8_t>`](../wiki/The-%60utf::string%60-class-API#-stringas_bytes----stdvectoruint8_t-)
       * [`as_unicode () -> std::vector<string::char_type>`](../wiki/The-%60utf::string%60-class-API#-stringas_unicode----stdvectorstringchar_type-)
       * [`clone () -> string`](../wiki/The-%60utf::string%60-class-API#-stringclone----string-)
+      * [`chars () -> string_view`](../wiki/The-%60utf::string%60-class-API#-stringchars----string_view--)
+      * [`chars (size_type, size_type) -> string_view`](../wiki/The-%60utf::string%60-class-API#-stringchars-stringsize_type-shift-stringsize_type-n--npos---string_view-)
+      * [`first (size_type) -> string_view`](../wiki/The-%60utf::string%60-class-API#-stringfirst-stringsize_type-n---string_view-)
+      * [`last (size_type) -> string_view`](../wiki/The-%60utf::string%60-class-API#-stringlast-stringsize_type-n---string_view-)
    4. [Transforming algorithms](../wiki/The-%60utf::string%60-class-API#transforming-algorithms)
       * [`clear () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringclear----string)
       * [`erase (string::size_type, string::size_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringerase-stringsize_type-pos-stringsize_type-n--1---string)
@@ -114,7 +118,7 @@ Creates an iterable span over entire string.
 
 > This is an `O(1)` operation.
 ***
-##### ¶ `string::chars (string::size_type shift, string::size_type N = npos) -> string_view` ![const](https://img.shields.io/badge/const-red)
+##### ¶ `string::chars (string::size_type shift, string::size_type N = string::npos) -> string_view` ![const](https://img.shields.io/badge/const-red)
 Creates an iterable span over a substring in range `[shift; shift + N)`. If `N > this->length() - shift`, takes all characters to a string's end.
 
 ⚠ **Throws:**
