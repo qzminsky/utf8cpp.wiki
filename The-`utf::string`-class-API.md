@@ -18,7 +18,7 @@
       * [`as_unicode () -> std::vector<string::char_type>`](../wiki/The-%60utf::string%60-class-API#-stringas_unicode----stdvectorstringchar_type-)
       * [`clone () -> string`](../wiki/The-%60utf::string%60-class-API#-stringclone----string-)
       * [`chars () -> string_view`](../wiki/The-%60utf::string%60-class-API#-stringchars----string_view--)
-      * [`chars (size_type, size_type) -> string_view`](../wiki/The-%60utf::string%60-class-API#-stringchars-stringsize_type-shift-stringsize_type-n--npos---string_view-)
+      * [`chars (size_type, size_type) -> string_view`](../wiki/The-%60utf::string%60-class-API#-stringchars-stringsize_type-shift-stringsize_type-n--stringnpos---string_view-)
       * [`first (size_type) -> string_view`](../wiki/The-%60utf::string%60-class-API#-stringfirst-stringsize_type-n---string_view-)
       * [`last (size_type) -> string_view`](../wiki/The-%60utf::string%60-class-API#-stringlast-stringsize_type-n---string_view-)
    4. [Transforming algorithms](../wiki/The-%60utf::string%60-class-API#transforming-algorithms)
@@ -372,3 +372,23 @@ Removes all occurrences of the given character from both sides of the string.
 **Returns** `*this`.
 
 ## Properties
+
+##### ¶ `string::bytes () -> string::pointer` ![const](https://img.shields.io/badge/const-red) ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
+Returns a pointer to the beginning of the string's data.
+***
+##### ¶ `string::bytes_end () -> string::pointer` ![const](https://img.shields.io/badge/const-red) ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
+Returns a pointer to the ending of the string's data.
+***
+##### ¶ `string::capacity () -> string::size_type` ![const](https://img.shields.io/badge/const-red) ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
+Returns the full size of the allocated buffer's memory.
+***
+##### ¶ `string::is_empty () -> bool` ![const](https://img.shields.io/badge/const-red) ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
+Predicate. Returns `true` if the string does not contains any characters. The effect is equivalent to `string::operator ! ()`.
+***
+##### ¶ `string::length () -> string::size_type` ![const](https://img.shields.io/badge/const-red) ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
+Returns the number of Unicode characters in the string.
+
+> This is an `O(n)` operation as it requires iteration over every UTF-8 character of the string.
+***
+##### ¶ `string::size () -> string::size_type` ![const](https://img.shields.io/badge/const-red) ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
+Returns the number of the UTF-8 bytes data used by the string.
