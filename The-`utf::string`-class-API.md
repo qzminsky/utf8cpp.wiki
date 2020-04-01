@@ -16,9 +16,9 @@
    3. [Convertors](../wiki/The-%60utf::string%60-class-API#convertors)
       * [`as_bytes () -> std::vector<uint8_t>`](../wiki/The-%60utf::string%60-class-API#-stringas_bytes----stdvectoruint8_t-)
       * [`as_unicode () -> std::vector<string::char_type>`](../wiki/The-%60utf::string%60-class-API#-stringas_unicode----stdvectorstringchar_type-)
+      * [`clone () -> string`](../wiki/The-%60utf::string%60-class-API#-stringclone----string-)
    4. [Transforming algorithms](../wiki/The-%60utf::string%60-class-API#transforming-algorithms)
       * [`clear () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringclear----string)
-      * [`clone () -> string`](../wiki/The-%60utf::string%60-class-API#-stringclone----string-)
       * [`erase (string::size_type, string::size_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringerase-stringsize_type-pos-stringsize_type-n--1---string)
       * [`erase (string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringerase-string_view-const-vi---string)
       * [`erase (string_view::iterator const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringerase-string_viewiterator-const-iter---string)
@@ -102,6 +102,34 @@ Creates and returns an `std::vector` object containing UTF-8-encoded bytes of th
 ***
 ##### ¶ `string::as_unicode () -> std::vector<string::char_type>` ![const](https://img.shields.io/badge/const-red)
 Creates and returns an `std::vector` object containing the Unicode codepoints of the string's characters.
+***
+##### ¶ `string::clone () -> string` ![const](https://img.shields.io/badge/const-red)
+Returns the copy of the original string. Useful for chaining, e.g.,
+```C++
+auto ModifiedCopy = StayOriginal.clone().insert(5, "substring");
+```
+***
+##### ¶ `string::chars () -> string_view` ![const](https://img.shields.io/badge/const-red) ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
+Creates an iterable span over entire string.
+
+> This is an `O(1)` operation.
+***
+##### ¶ `string::chars (string::size_type shift, string::size_type N = npos) -> string_view` ![const](https://img.shields.io/badge/const-red)
+Creates an iterable span over a substring in range `[shift; shift + N)`. If `N > this->length() - shift`, takes all characters to a string's end.
+
+⚠ **Throws:**
+  * `utf::invalid_argument` if `shift` is negative;
+  * `utf::length_error` if `N` is negative.
+***
+##### ¶ `string::first (string::size_type N) -> string_view` ![const](https://img.shields.io/badge/const-red)
+Creates an iterable span over `N` first characters of a string.
+
+⚠ **Throws** `utf::length_error` if `N` is negative.
+***
+##### ¶ `string::last (string::size_type N) -> string_view` ![const](https://img.shields.io/badge/const-red)
+Creates an iterable span over `N` last characters of a string.
+
+⚠ **Throws** `utf::length_error` if `N` is negative.
 
 ## Transforming algorithms
 
@@ -109,12 +137,6 @@ Creates and returns an `std::vector` object containing the Unicode codepoints of
 Completely clears the string by deallocating its owned memory.
 
 **Returns** `*this`.
-***
-##### ¶ `string::clone () -> string` ![const](https://img.shields.io/badge/const-red)
-Returns the copy of the original string. Useful for chaining, e.g.,
-```C++
-auto ModifiedCopy = StayOriginal.clone().insert(5, "substring");
-```
 ***
 ##### ¶ `string::erase (string::size_type pos, string::size_type N = 1) -> string&`
 Removes `N` characters starting from the given index `pos`.
@@ -344,3 +366,5 @@ Removes all occurrences of the given character from both sides of the string.
 ⚠ **Throws** `utf::unicode_error` in case of `ucode`'s invalid codepoint.
 
 **Returns** `*this`.
+
+## Properties
