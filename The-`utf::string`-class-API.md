@@ -62,6 +62,15 @@
 
 # Member types
 
+| Name                      | Defined as            |
+|---------------------------|-----------------------|
+| `string::char_type`       | `uint32_t`            |
+| `string::difference_type` | `ptrdiff_t`           |
+| `string::pointer`         | `uint8_t`             |
+| `string::size_type`       | `intmax_t`            |
+| `string::value_type`      | *Same as `char_type`* |
+| `string_view`             | `string::view`        |
+
 # Public member functions
 
 ## Constructors
