@@ -234,7 +234,7 @@ Appends a given substring to the end of current string.
 Removes all characters satisfying specified criteria from the string.
 
 **Template constraints:**
-  * ![cpp17](https://img.shields.io/badge/c++-17-blue?style=social) `std::is_invocable<Functor, string::char_type>`;
+  * ![cpp17](https://img.shields.io/badge/c++-17-blue?style=social) `std::is_invocable_r<bool, Functor, string::char_type>`;
   * ![cpp20](https://img.shields.io/badge/c++-20-blue?style=social) `std::predicate<Functor, string::char_type>`.
 
 **Returns** `*this`.
@@ -263,7 +263,7 @@ Removes all occurences of the every substring in the string.
 Replaces all characters satisfying specified criteria by another one.
 
 **Template constraints:**
-  * ![cpp17](https://img.shields.io/badge/c++-17-blue?style=social) `std::is_invocable<Functor, string::char_type>`;
+  * ![cpp17](https://img.shields.io/badge/c++-17-blue?style=social) `std::is_invocable_r<bool, Functor, string::char_type>`;
   * ![cpp20](https://img.shields.io/badge/c++-20-blue?style=social) `std::predicate<Functor, string::char_type>`.
 
 ⚠ **Throws** `utf::unicode_error` in case of `ucode`'s invalid codepoint.
@@ -368,7 +368,7 @@ Converts all ASCII characters in the string into its uppercase.
 Removes all characters satisfying specified criteria from both sides of the string.
 
 **Template constraints:**
-  * ![cpp17](https://img.shields.io/badge/c++-17-blue?style=social) `std::is_invocable<Functor, string::char_type>`;
+  * ![cpp17](https://img.shields.io/badge/c++-17-blue?style=social) `std::is_invocable_r<bool, Functor, string::char_type>`;
   * ![cpp20](https://img.shields.io/badge/c++-20-blue?style=social) `std::predicate<Functor, string::char_type>`.
 
 **Returns** `*this`.
