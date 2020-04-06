@@ -39,10 +39,10 @@
       * [`replace_all_if (Functor&&, string::char_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace_all_if-functor-stringchar_type-ucode---string-)
       * [`replace_all (string::char_type, string::char_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace_all-stringchar_type-what-stringchar_type-ucode---string)
       * [`replace_all (string_view const&, string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace_all-string_view-const-vi-string_view-const-other---string)
+      * [`replace (string::size_type, char_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace-stringsize_type-pos-string_view-const---string)
       * [`replace (string::size_type, string::size_type, string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace-stringsize_type-pos-stringsize_type-n-string_view-const---string)
-      * [`replace (string::size_type, string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace-stringsize_type-pos-string_view-const---string)
       * [`replace (string_view const&, string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace-string_view-const-vi-string_view-const---string)
-      * [`replace (string_view::iterator const&, string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace-string_viewiterator-const-iter-string_view-const---string)
+      * [`replace (string_view::iterator const&, char_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace-string_viewiterator-const-iter-string_view-const---string)
       * [`reserve (string::size_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreserve-stringsize_type---string-)
       * [`shrink_to_fit () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringshrink_to_fit----string)
       * [`simplify () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringsimplify----string)
@@ -282,21 +282,21 @@ Replaces all occurences of the substring `vi` by `other`.
 
 **Returns** `*this`.
 ***
+##### ¶ `string::replace (string::size_type pos, string::char_type ucode) -> string&`
+Replaces the `pos`-th character by `ucode`.
+
+⚠ **Throws:**
+  * `utf::invalid_argument` if `pos` is negative;
+  * `utf::unicode_error` in case of `ucode`'s invalid codepoint.
+
+**Returns** `*this`.
+***
 ##### ¶ `string::replace (string::size_type pos, string::size_type N, string_view const&) -> string&`
 Replaces `N` characters starting from the given index `pos` by other substring.
 
 ⚠ **Throws:**
   * `utf::invalid_argument` if `pos` is negative;
   * `utf::length_error` if `N` is negative.
-
-**Returns** `*this`.
-***
-##### ¶ `string::replace (string::size_type pos, string_view const&) -> string&`
-Replaces all characters starting from the given index `pos` by other substring.
-
->❗ Note that the behavior of this function may change in the future.
-
-⚠ **Throws** `utf::invalid_argument` if `pos` is negative.
 
 **Returns** `*this`.
 ***
@@ -307,12 +307,12 @@ Replaces the characters in the given range by other substring.
 
 **Returns** `*this`.
 ***
-##### ¶ `string::replace (string_view::iterator const& iter, string_view const&) -> string&`
-Replaces a character (by its iterator) by a new substring.
+##### ¶ `string::replace (string_view::iterator const& iter, string::char_type ucode) -> string&`
+Replaces a character (by its iterator) by `ucode`.
 
->❗ Note that the behavior of this function may change in the future.
-
-⚠ **Throws** `utf::out_of_range` if `iter` ∉ `*this`.
+⚠ **Throws:**
+  * `utf::out_of_range` if `iter` ∉ `*this`;
+  * `utf::unicode_error` in case of `ucode`'s invalid codepoint.
 
 **Returns** `*this`.
 ***
