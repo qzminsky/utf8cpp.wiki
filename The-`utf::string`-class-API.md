@@ -49,6 +49,7 @@
       * [`split_off (string::size_type) -> string`](../wiki/The-%60utf::string%60-class-API#-stringsplit_off-stringsize_type-pos---string)
       * [`to_lower_ascii () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringto_lower_ascii----string-)
       * [`to_upper_ascii () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringto_upper_ascii----string-)
+      * [`transform (Functor&&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringtransform-functor---string-)
       * [`trim_if (Functor&&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringtrim_if-functor---string-)
       * [`trim () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringtrim----string)
       * [`trim (string::char_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringtrim-stringchar_type-ucode---string)
