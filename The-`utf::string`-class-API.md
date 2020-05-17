@@ -364,6 +364,14 @@ Converts all ASCII characters in the string into its uppercase.
 
 **Returns** `*this`.
 ***
+##### ¶ `string::transform (Functor&&) -> string&` ![template](https://img.shields.io/badge/template-Functor-lightgrey)
+Applies given mutator to every character in the string.
+
+**Template constraints:**
+  * ![cpp17](https://img.shields.io/badge/c++-17-blue?style=social) `std::is_invocable_r<string::char_type, Functor, string::char_type>`.
+
+**Returns** `*this`.
+***
 ##### ¶ `string::trim_if (Functor&&) -> string&` ![template](https://img.shields.io/badge/template-Functor-lightgrey)
 Removes all characters satisfying specified criteria from both sides of the string.
 
