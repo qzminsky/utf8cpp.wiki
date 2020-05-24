@@ -9,8 +9,8 @@
       * [`string (view const&)`](../wiki/The-%60utf::string%60-class-API#-stringstring-view-const)
       * [`string (string::char_type, string::size_type)`](../wiki/The-%60utf::string%60-class-API#-stringstring-stringchar_type-ch-stringsize_type-n)
       * [`from_bytes (std::vector<uint8_t> const&) -> string`](../wiki/The-%60utf::string%60-class-API#-stringfrom_bytes-stdvectoruint8_t-const---string-)
-      * [`from_unicode (std::initializer_list<string::char_type>) -> string`](../wiki/The-%60utf::string%60-class-API#-stringfrom_unicode-stdinitializer_liststringchar_type---string-)
       * [`from_std_string (std::string const&) -> string`](../wiki/The-%60utf::string%60-class-API#-stringfrom_std_string-stdstring-const---string-)
+      * [`from_unicode (std::initializer_list<string::char_type>) -> string`](../wiki/The-%60utf::string%60-class-API#-stringfrom_unicode-stdinitializer_liststringchar_type---string-)
    2. [Destructor](../wiki/The-%60utf::string%60-class-API#destructor)
       * [`~string ()`](../wiki/The-%60utf::string%60-class-API#-stringstring--1)
    3. [Convertors](../wiki/The-%60utf::string%60-class-API#convertors)
@@ -101,15 +101,18 @@ utf::string::from_bytes({ 0b11000010, 0b10100101, '1', '0' })
 ```
 is equal to `"¥10"`.
 ***
+##### ¶ `string::from_file (Args&&... args) -> string` ![static](https://img.shields.io/badge/static-blue) ![template](https://img.shields.io/badge/template-Args-lightgrey)
+Converting constructor from the contents of an `std::ifstream`. The `args` parameters pack is passing to the local filestream's constructor.
+***
+##### ¶ `string::from_std_string (std::string const&) -> string` ![static](https://img.shields.io/badge/static-blue)
+Converting constructor from an STL string object.
+***
 ##### ¶ `string::from_unicode (std::initializer_list<string::char_type>) -> string` ![static](https://img.shields.io/badge/static-blue)
 Converting constructor from a list of Unicode codepoints. For example,
 ```C++
 utf::string::from_unicode({ 0xA5, '1', '0' });
 ```
 is equal to `"¥10"`.
-***
-##### ¶ `string::from_std_string (std::string const&) -> string` ![static](https://img.shields.io/badge/static-blue)
-Converting constructor from an STL string object.
 
 ## Destructor
 
