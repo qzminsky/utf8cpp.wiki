@@ -10,6 +10,7 @@
       * [`string (string::char_type, string::size_type)`](../wiki/The-%60utf::string%60-class-API#-stringstring-stringchar_type-ch-stringsize_type-n)
       * [`from_bytes (std::vector<uint8_t> const&) -> string`](../wiki/The-%60utf::string%60-class-API#-stringfrom_bytes-stdvectoruint8_t-const---string-)
       * [`from_std_string (std::string const&) -> string`](../wiki/The-%60utf::string%60-class-API#-stringfrom_std_string-stdstring-const---string-)
+      * [`from_file (Args&&...) -> string`](../wiki/The-%60utf::string%60-class-API#-stringfrom_file-args-args---string--)
       * [`from_unicode (std::initializer_list<string::char_type>) -> string`](../wiki/The-%60utf::string%60-class-API#-stringfrom_unicode-stdinitializer_liststringchar_type---string-)
    2. [Destructor](../wiki/The-%60utf::string%60-class-API#destructor)
       * [`~string ()`](../wiki/The-%60utf::string%60-class-API#-stringstring--1)
@@ -101,7 +102,7 @@ utf::string::from_bytes({ 0b11000010, 0b10100101, '1', '0' })
 ```
 is equal to `"¥10"`.
 ***
-##### ¶ `string::from_file (Args&&... args) -> string` ![static](https://img.shields.io/badge/static-blue) ![template](https://img.shields.io/badge/template-Args-lightgrey)
+##### ¶ `string::from_file (Args&&... args) -> string` ![template](https://img.shields.io/badge/template-Args-lightgrey) ![static](https://img.shields.io/badge/static-blue)
 Converting constructor from the contents of an `std::ifstream`. The `args` parameters pack is passing to the local filestream's constructor.
 ***
 ##### ¶ `string::from_std_string (std::string const&) -> string` ![static](https://img.shields.io/badge/static-blue)
