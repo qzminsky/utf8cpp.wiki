@@ -29,7 +29,7 @@ We can change the direction for many operations on an object using the `reverse(
 
 ```C++
 utf::string Palin{ "Madam, I'm Adam" };
-Palin.remove_if(isspace).remove_if(ispunct).to_lower_ascii();
+Palin.remove_if(isspace).remove_if(ispunct).to_ascii_lower();
 
 // strings and views are comparable between each other
 assert(Palin == Palin.chars().reverse());
@@ -69,16 +69,17 @@ Parameterized `chars(offset, N)` — this is just a wrapper over the constructio
 
 * Search — `find()` methods
 
-The class `string` have two overloads of the search function. They are parameterized with only a substring (presented via another `string` — or a `view`) and returns a view of the first occurence. For example:
+The search methods parameterizing with only a substring (presented via another `view`) returns a view of the first occurence or an `std::vector` of all of occurences. For example:
 
 ```C++
 utf::string Line{ "The less we know — the less we forget" };
 //                     ↑                  ↑
 //                    (1)                (2)
 
-std::cout << Line.find("less");              // prints "less" as it found at (1)
+std::cout << Line.chars().find("less");      // prints "less" as it found at (1)
 std::cout << Line.chars(10).find("less");    // prints "less" as it found at (2)
-                                             // 'cause views contains this method as well
+
+auto all = Line.chars().matches("less");     // { "less", "less" }
 ```
 
 ## ...as parameters
