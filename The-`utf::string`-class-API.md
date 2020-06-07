@@ -35,8 +35,8 @@
       * [`push (string::char_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringpush-stringchar_type-ucode---string)
       * [`push (string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringpush-string_view-const---string)
       * [`remove_if (Functor&&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringremove_if-functor---string--)
-      * [`remove (string::char_type, Char...) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringremove-stringchar_type-char---string-)
-      * [`remove (string_view const&, View const&...) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringremove-string_view-const-view-const---string--)
+      * [`remove (Char...) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringremove-char---string-)
+      * [`remove (View const&...) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringremove-view-const---string--)
       * [`replace_all_if (Functor&&, string::char_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace_all_if-functor-stringchar_type-ucode---string-)
       * [`replace_all (string::char_type, string::char_type) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace_all-stringchar_type-what-stringchar_type-ucode---string)
       * [`replace_all (string_view const&, string_view const&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringreplace_all-string_view-const-vi-string_view-const-other---string)
@@ -48,8 +48,8 @@
       * [`shrink_to_fit () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringshrink_to_fit----string)
       * [`simplify () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringsimplify----string)
       * [`split_off (string::size_type) -> string`](../wiki/The-%60utf::string%60-class-API#-stringsplit_off-stringsize_type-pos---string)
-      * [`to_lower_ascii () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringto_lower_ascii----string-)
-      * [`to_upper_ascii () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringto_upper_ascii----string-)
+      * [`to_ascii_lower () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringto_ascii_lower----string-)
+      * [`to_ascii_upper () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringto_ascii_upper----string-)
       * [`transform (Functor&&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringtransform-functor---string-)
       * [`trim_if (Functor&&) -> string&`](../wiki/The-%60utf::string%60-class-API#-stringtrim_if-functor---string-)
       * [`trim () -> string&`](../wiki/The-%60utf::string%60-class-API#-stringtrim----string)
@@ -360,12 +360,12 @@ Splits the string into 2 strings at specified position `pos`.
 
 **Returns** right side-copy of original string, length `length() - pos`. If `pos >= length()`, returns an empty string.
 ***
-##### ¶ `string::to_lower_ascii () -> string&` ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
+##### ¶ `string::to_ascii_lower () -> string&` ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
 Converts all ASCII characters in the string into its lowercase.
 
 **Returns** `*this`.
 ***
-##### ¶ `string::to_upper_ascii () -> string&` ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
+##### ¶ `string::to_ascii_upper () -> string&` ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
 Converts all ASCII characters in the string into its uppercase.
 
 **Returns** `*this`.
