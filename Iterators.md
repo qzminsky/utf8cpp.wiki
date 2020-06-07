@@ -8,7 +8,9 @@
 Relation between iterators and views leads to make possible the range control regarding iterators — and switching the iteration direction as well. So, when the `view` is `reverse()`-ed, all of its iterators will consider it.
 
 Since iterators are attached to their views, they cannot be returned directly from `string`'s methods — 
-an iterator cannot exist without its own view! So why searching methods (see `string::find(...)`) returns _views_, not _iterators_. In turn, search in application to the views has no such restrictions:
+an iterator cannot exist without its own view! In case of returning an iterator, you have to `free()` it first. An unbound iterator cannot be compared or computed with; it must be tied with some complementary `view` object by the `bind(view)` method.
+
+Some arithmetics is unexpected in the indicated context. For example, the subtraction actually increases the subtrahend, so it works:
 
 ```C++
 utf::string Line{ "Котлетка с пюрешкой" };
@@ -17,8 +19,6 @@ utf::string Line{ "Котлетка с пюрешкой" };
 // from subtracted iterator to another one
 std::cout << Line.chars().find("пюрешкой").begin() - Line.chars().begin();
 ```
-
-...And also, that's why we can search for individual characters in the views only 😃 
 
 The `view` class has two methods pointing to the ends of the specific range: `begin()` and `end()`. The `end()` iterator is always pointing to the next-to-last character of the view.
 
