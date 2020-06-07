@@ -96,7 +96,7 @@ Converting constructor from a string view. The effect is equivalent to invoke `v
 ##### ¶ `string::string (string::char_type Ch, string::size_type N)`
 Constructs a string as a copy of `Ch` character `N` times.
 ***
-##### ¶ `string::from_bytes (std::vector<uint8_t> const&) -> string` ![static](https://img.shields.io/badge/static-blue)
+##### ¶ `string::from_bytes (std::vector<string::unit> const&) -> string` ![static](https://img.shields.io/badge/static-blue)
 Converting constructor from a vector of UTF-8 bytes. For example,
 ```C++
 utf::string::from_bytes({ 0b11000010, 0b10100101, '1', '0' })
@@ -123,7 +123,7 @@ Frees an allocated memory chunk.
 
 ## Convertors
 
-##### ¶ `string::as_bytes () -> std::vector<uint8_t>` ![const](https://img.shields.io/badge/const-red)
+##### ¶ `string::as_bytes () -> std::vector<string::unit>` ![const](https://img.shields.io/badge/const-red)
 Creates and returns an `std::vector` object containing UTF-8-encoded bytes of the string.
 ***
 ##### ¶ `string::as_unicode () -> std::vector<string::char_type>` ![const](https://img.shields.io/badge/const-red)
