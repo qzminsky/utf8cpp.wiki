@@ -245,7 +245,7 @@ Removes all characters satisfying specified criteria from the string.
 
 **Returns** `*this`.
 ***
-##### ¶ `string::remove (string::char_type, Char...) -> string&` ![template](https://img.shields.io/badge/template-Char-lightgrey)
+##### ¶ `string::remove (Char...) -> string&` ![template](https://img.shields.io/badge/template-Char-lightgrey)
 Removes all occurrences of the every character in the string.
 
 **Template constraints:**
@@ -256,7 +256,7 @@ Removes all occurrences of the every character in the string.
 
 **Returns** `*this`.
 ***
-##### ¶ `string::remove (string_view const&, View const&...) -> string&` ![template](https://img.shields.io/badge/template-View-lightgrey) ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
+##### ¶ `string::remove (View const&...) -> string&` ![template](https://img.shields.io/badge/template-View-lightgrey) ![noexcept](https://img.shields.io/badge/noexcept-blueviolet)
 Removes all occurences of the every substring in the string.
 
 **Template constraints:**
