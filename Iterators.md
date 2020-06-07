@@ -15,7 +15,7 @@ utf::string Line{ "Котлетка с пюрешкой" };
 
 // Subtraction returns the count of incremental steps
 // from subtracted iterator to another one
-std::cout << Line.chars().find("пюрешкой") - Line.chars().begin();
+std::cout << Line.chars().find("пюрешкой").begin() - Line.chars().begin();
 ```
 
 ...And also, that's why we can search for individual characters in the views only 😃 
