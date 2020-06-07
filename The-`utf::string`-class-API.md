@@ -61,6 +61,18 @@
       * [`is_empty () -> bool`](../wiki/The-%60utf::string%60-class-API#-stringis_empty----bool--)
       * [`length () -> size_type`](../wiki/The-%60utf::string%60-class-API#-stringlength----stringsize_type--)
       * [`size () -> size_type`](../wiki/The-%60utf::string%60-class-API#-stringsize----stringsize_type--)
+   6. [Operators]()
+      * [`operator ! () -> bool`]()
+      * [`operator != (string_view const&) -> bool`]()
+      * [`operator < (string_view const&) -> bool`]()
+      * [`operator <= (string_view const&) -> bool`]()
+      * [`operator = (const char*) -> string&`]()
+      * [`operator = (string&&) -> string&`]()
+      * [`operator = (string const&) -> string&`]()
+      * [`operator == (string_view const&) -> bool`]()
+      * [`operator > (string_view const&) -> bool`]()
+      * [`operator >= (string_view const&) -> bool`]()
+
 
 # Member types
 
