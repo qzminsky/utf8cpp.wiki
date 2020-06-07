@@ -6,7 +6,7 @@
       * [`string (string const&)`](../wiki/The-%60utf::string%60-class-API#-stringstring-string-const)
       * [`string (string&&)`](../wiki/The-%60utf::string%60-class-API#-stringstring-string)
       * [`string (const char*)`](../wiki/The-%60utf::string%60-class-API#-stringstring-const-char)
-      * [`string (view const&)`](../wiki/The-%60utf::string%60-class-API#-stringstring-view-const)
+      * [`string (string_view const&)`](../wiki/The-%60utf::string%60-class-API#-stringstring-string_view-const)
       * [`string (string::char_type, string::size_type)`](../wiki/The-%60utf::string%60-class-API#-stringstring-stringchar_type-ch-stringsize_type-n)
       * [`from_bytes (std::vector<string::unit> const&) -> string`](../wiki/The-%60utf::string%60-class-API#-stringfrom_bytes-stdvectorstringunit-const---string-)
       * [`from_file (Args&&...) -> string`](../wiki/The-%60utf::string%60-class-API#-stringfrom_file-args-args---string--)
@@ -90,7 +90,7 @@ Move constructor.
 ##### ¶ `string::string (const char*)`
 Converting constructor from a C-string.
 ***
-##### ¶ `string::string (view const&)`
+##### ¶ `string::string (string_view const&)`
 Converting constructor from a string view. The effect is equivalent to invoke `view::to_string ()`.
 ***
 ##### ¶ `string::string (string::char_type Ch, string::size_type N)`
