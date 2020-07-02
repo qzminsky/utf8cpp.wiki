@@ -6,7 +6,7 @@
       * [`string (string const&)`](../wiki/The-%60utf::string%60-class-API#-stringstring-string-const)
       * [`string (string&&)`](../wiki/The-%60utf::string%60-class-API#-stringstring-string)
       * [`string (const char*)`](../wiki/The-%60utf::string%60-class-API#-stringstring-const-char)
-      * [`string (const char8_t*)`](../wiki/The-%60utf::string%60-class-API#-stringstring-const-char8_t-) ![cpp20](https://img.shields.io/badge/c++-20-blue?style=social)
+      * [`string (const char8_t*)`](../wiki/The-%60utf::string%60-class-API#-stringstring-const-char8_t-) ![cpp20](https://img.shields.io/badge/c++20--blue?style=social)
       * [`string (string_view const&)`](../wiki/The-%60utf::string%60-class-API#-stringstring-string_view-const)
       * [`string (string::char_type, string::size_type)`](../wiki/The-%60utf::string%60-class-API#-stringstring-stringchar_type-ch-stringsize_type-n)
       * [`from_bytes (std::vector<string::unit> const&) -> string`](../wiki/The-%60utf::string%60-class-API#-stringfrom_bytes-stdvectorstringunit-const---string-)
@@ -103,7 +103,7 @@ Move constructor.
 ##### ¶ `string::string (const char*)`
 Converting constructor from a C-string.
 ***
-##### ¶ `string::string (const char8_t*)` ![cpp20](https://img.shields.io/badge/c++-20-blue?style=social)
+##### ¶ `string::string (const char8_t*)` ![cpp20](https://img.shields.io/badge/c++20--blue?style=social)
 Converting constructor from an UTF-8 string literal. Requires C++20 or higher.
 ***
 ##### ¶ `string::string (string_view const&)`
