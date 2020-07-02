@@ -102,6 +102,9 @@ Move constructor.
 ##### ¶ `string::string (const char*)`
 Converting constructor from a C-string.
 ***
+##### ¶ `string::string (const char8_t*)` ![cpp20](https://img.shields.io/badge/c++-20-blue?style=social)
+Converting constructor from an UTF-8 string literal. Requires C++20 or higher.
+***
 ##### ¶ `string::string (string_view const&)`
 Converting constructor from a string view. The effect is equivalent to invoke `view::to_string ()`.
 ***
