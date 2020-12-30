@@ -83,7 +83,7 @@
 | `string::difference_type` | `ptrdiff_t`           |
 | `string::unit`            | `uint8_t`             |
 | `string::pointer`         | `string::unit*`       |
-| `string::size_type`       | `intmax_t`            |
+| `string::size_type`       | `ptrdiff_t`           |
 | `string::value_type`      | *Same as `char_type`* |
 | `string_view`             | `string::view`        |
 
