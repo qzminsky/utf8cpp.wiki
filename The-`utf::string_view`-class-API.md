@@ -26,7 +26,7 @@
 | `string_view::difference_type` | `ptrdiff_t`           |
 | `string_view::unit`            | `uint8_t`             |
 | `string_view::pointer`         | `string::unit*`       |
-| `string_view::size_type`       | `intmax_t`            |
+| `string_view::size_type`       | `ptrdiff_t`           |
 | `string_view::value_type`      | *Same as `char_type`* |
 | `iterator`                     | *Itself*              |
 
